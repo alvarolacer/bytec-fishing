@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Roleta</title>
+
+  <!-- CSS DA ROLETA -->
+  <link rel="stylesheet" href="roleta.css" />
+</head>
+
+<body>
+  <!-- ====================== MENSAGEM + BOTÃO ======================= -->
+  <div id="message">
+    PARABÉNS! PARA REIVINDICAR O PRÊMIO CLIQUE NO BOTÃO ABAIXO
+  </div>
+
+  <button id="openWheelBtn">Reivindicar prêmio</button>
+
+  <!-- ====================== ROLETA ======================= -->
+  <div class="wheel-container" style="display: none">
+    <div id="indicator"></div>
+    <div class="wheel" id="wheel"></div>
+    <button id="spinBtn" onclick="spin()">Girar</button>
+  </div>
+
+  <div id="win-light"></div>
+
+  <!-- ====================== MODAL ======================= -->
+  <!-- POPUP LOGIN / FORMULÁRIO CASSINO -->
+  <div id="prizeModal" class="casino-login-modal" style="display: none">
+    <div class="casino-login-box">
+      <h2>FAÇA LOGIN PARA RESGATAR</h2>
+      <p class="subtitle">Preencha seus dados e libere o prêmio</p>
+
+      <form action="cadastro.php" method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPUP DE GANHADOR -->
+  <div id="winPopup" class="win-popup" style="display: none">
+    <div class="win-popup-content">
+      <h2>🎉 VOCÊ GANHOU! 🎉</h2>
+      <p>Parabéns! Você conquistou um prêmio na roleta.</p>
+
+      <button id="claimPrizeBtn">Resgatar Prêmio</button>
+    </div>
+  </div>
+
+  <!-- ====================== SCRIPTS ======================= -->
+
+  <!-- SCRIPT DA ROLETA -->
+  <script src="roleta.js"></script>
+
+  <!-- SCRIPT DO MODAL (apenas fechar modal) -->
+  <script>
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const prizeModal = document.getElementById("prizeModal");
+
+    closeModalBtn.addEventListener("click", () => {
+      prizeModal.style.display = "none";
+    });
+
+    window.addEventListener("click", (event) => {
+      if (event.target === prizeModal) {
+        prizeModal.style.display = "none";
+      }
+    });
+
+    const openWheelBtn = document.getElementById("openWheelBtn");
+    const wheelContainer = document.querySelector(".wheel-container");
+
+    openWheelBtn.addEventListener("click", () => {
+      openWheelBtn.style.display = "none"; // some o botão
+      wheelContainer.style.display = "flex"; // mostra a roleta
+    });
+
+    document.getElementById("claimPrizeBtn").addEventListener("click", () => {
+      document.getElementById("winPopup").style.display = "none";
+      document.getElementById("prizeModal").style.display = "block";
+    });
+  </script>
+</body>
+
+</html>
